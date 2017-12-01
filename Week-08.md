@@ -1,4 +1,4 @@
-8-2 Statistic for Big Data I
+### 8-2 Statistic for Big Data I
 
 - Background : 통계적 추론
   - 표본 데이터로부터 모집단에 대한 결론을 도출하는 방법
