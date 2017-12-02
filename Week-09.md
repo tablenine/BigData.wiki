@@ -50,3 +50,57 @@
   + Big P (Number of Variables(columns)) vs. Big N (Number of records)
   + 데이터의 record가 커지면 variance가 줄어들기 때문에 sampling을 조심해서 해야 함
 
+### 9-2 Machine Learning Basics
+
++ 지도학습 vs 비지도학습
+  + Supervised Learning(classfication) : 지도학습
+    + label이 있는 상태에서 knowledge를 추출 하는 것
+  + Unsupervised Learning(clustering) : 비지도 학습
+    + label이 없는 상태에서 knowledge를 추출 하는 것
+
++ 머신러닝의 기본 task
+
+  + Classfication vs. Regession vs. Ranking
+
+    + 지도학습이라는 공통점이 있음
+    + Classfication : label이 categorical한 값이다
+      + 의학적 진단, fraud dectection(사기 탐지)
+      + Multi-Step Process
+        + Data Preprocessing
+          + Data Cleaning
+          + integration
+          + reduction
+          + transformation (normalization, discretization)
+        + Training (learning model)
+          + 모델 생성 (다양한 모델이 있음)
+        + Validation (tuning model)
+          + training set에 포함 되지 않은 test데이터를 가지고 model에 perfomance를 예측
+          + 모델의 perfomance를 최대로 만드는 hyperparameter를 tuning하여 최적화
+          + 방법
+            + k-fold Cross Validation
+              + 전체 데이터를 k등분하여 나누고 k-1개의 그룹을 training데이터로 사용하고 나머지 한 개의 그룹을 test 데이터로 사용하는 과정을 테스트 그룹을 바꿔가며 k번 반복하여 평균을 내는 방법
+            + Stratfied cross validation
+              + k-fold cross validation을 적용할 때, 각 그룹 안의 데이터들이 original population의 class distribution을 따르도록 sampling 되어야 한다는 것
+            + Holdout method
+              + 데이터 셋을 두개로 나누어 하나는 training 하나는 test에 사용
+              + 가장 단순
+            + Leave-one-out test
+              + k-fold cross validation의 k를 전체 데이터 sample의 size로 설정한 경우
+              + 시간이 많이 소요되고 느림
+        + Deploy
+      + Issues : Evaluationg Learning Methods
+        + Accuracy (정확성)
+        + Speed
+        + Robustness : noise데이터나 놓치는 값
+        + Interpretability : 해석이 가능한 모델이냐
+        + Overfitting
+          - training 데이터에 너무 정확하게 학습이 되면 바람직하지 않을 수 있다 이 경우가 overfitting.
+          - underfitting : test와 traing data에서 모두 에러가 높은 상태
+          - overfitting과 underfitting의 사이의 중간부분에 존재하는 모델을 잘 선택하여야 함
+    + Regression : label이 실수, 숫자, numerical, continuous real 값이다
+    + Ranking : 
+      + 까다로운 부분이 있음 
+      + 잘 사용하지 않음
+      + target label이 서로 독립적이지 않고 서로 간의 distance나 ordering이 존재할 때 이것을 ranking라고 한다.(ex: 학점을 예측하는 경우)
+
+    ​
